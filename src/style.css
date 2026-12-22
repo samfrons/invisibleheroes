@@ -653,7 +653,8 @@ summary {
 
 .room-qr {
   flex: none;
-  width: clamp(120px, 26vw, 168px);
+  /* Big enough to scan from a few steps back from the screen. */
+  width: clamp(140px, 30vw, 240px);
   border: 3px solid var(--ink);
   line-height: 0;
 }
@@ -666,6 +667,27 @@ summary {
 
 .room-text {
   min-width: 0;
+}
+
+.room-steps {
+  margin: 6px 0;
+  padding-left: 1.3em;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.room-steps li + li {
+  margin-top: 3px;
+}
+
+.room-who {
+  margin: 6px 0 0;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.room-type {
+  margin: 8px 0 0;
 }
 
 h3 {

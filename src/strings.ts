@@ -159,12 +159,23 @@ export const T = {
 
   /* phones as buttons */
   phone: 'Phone',
+  /** Where each seat's lane sits on the big screen, left to right. */
+  lanes: ['far left', 'second from left', 'middle', 'second from right', 'far right'],
+  laneColors: ['yellow', 'pink', 'purple', 'teal', 'green'],
   addPhones: 'Add phones',
   opening: 'Opening a room',
   roomFailed: 'Could not open a room. Check the connection and try again.',
   roomDown: 'The room closed. Add phones again to reopen it.',
   roomTitle: 'Scan to join',
-  roomLine: 'Each phone becomes one player\'s button. Watch this screen, tap your phone.',
+  /** The three steps under the QR code, in order. */
+  roomSteps: [
+    'Point a phone camera at this code and open the link.',
+    'The phone gets a hero. Its lane here turns to PHONE.',
+    'Press Start the machine here. Watch this screen and tap the phone when the ring closes on your lane.',
+  ],
+  roomWaiting: 'Waiting for the first phone',
+  roomWho: 'On phones: {names}',
+  roomType: 'No camera? Type this address:',
   roomCode: 'Room {code}',
   roomCount: '{n} connected',
   closeRoom: 'Close the room',
@@ -174,16 +185,26 @@ export const T = {
 
   joinTitle: 'The Biofilm Band',
   joining: 'Joining room {code}',
-  joinFailed: 'Could not reach room {code}. Is it still open on the big screen?',
+  joinFailed:
+    'Could not reach room {code}. Check the QR code is still showing on the big screen, then try again. Still stuck? Switch this phone between wifi and mobile data.',
   joinBadCode: 'That is not a room code.',
   retry: 'Try again',
   pickHero: 'Pick your hero',
   yours: 'Yours',
   taken: 'Taken',
+  takenPhone: 'Other phone',
+  takenScreen: 'At the screen',
   free: 'Free',
-  waitHost: 'You are in. The take starts from the big screen.',
+  waitHost: 'You are in as {name}. Your lane on the big screen: {lane}.',
+  waitSteps: [
+    'Look at the big screen. Someone there presses Start the machine.',
+    'This whole phone turns {color} and becomes your button.',
+    'Tap it when the ring closes on your lane.',
+  ],
+  switchHero: 'Tap another free hero to switch.',
   noSeat: 'Every seat is taken. Wait for one to free up.',
   padHint: 'Watch the big screen. Tap when the ring closes.',
+  padLane: 'Your lane: {lane}',
   padWait: 'Get ready',
   spectating: 'A take is running. You can join the next one.',
   phoneResult: 'The band scored {score}%',

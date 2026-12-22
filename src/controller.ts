@@ -77,16 +77,24 @@ export function startController(rawCode: string): void {
           ${portrait(seat, 'seat-pic')}
           <span class="seat-name">${esc(hero.name)}</span>
           <span class="seat-instrument">${esc(hero.instrument)}</span>
-          <span class="seat-state">${mine ? T.yours : free ? T.free : T.taken}</span>
+          <span class="seat-state">${mine ? T.yours : free ? T.free : s.seats[seat] === 'local' ? T.takenScreen : T.takenPhone}</span>
         </button></li>`;
     }).join('');
     screen(`<section class="phone-card">
       <p class="eyebrow">${esc(fill(T.roomCode, { code: code ?? '' }))}</p>
       <h2>${T.pickHero}</h2>
       <ul class="seats phone-seats">${seats}</ul>
-      <p class="lede" role="status">${s.you === null ? T.noSeat : T.waitHost}</p>
+      ${s.you === null ? `<p class="lede" role="status">${T.noSeat}</p>` : waiting(s.you)}
       ${s.you === null ? '' : `<p class="eyebrow phone-yours">${T.yourCard}</p>${learningCard(s.you, false)}`}
     </section>`);
+  }
+
+  /** What happens next, for a phone that holds a seat and waits in the lobby. */
+  function waiting(seat: number) {
+    const steps = T.waitSteps.map((step) => `<li>${esc(fill(step, { color: T.laneColors[seat]! }))}</li>`).join('');
+    return `<p class="lede phone-in" role="status">${esc(fill(T.waitHost, { name: HEROES[seat]!.name, lane: T.lanes[seat]! }))}</p>
+      <ol class="phone-steps">${steps}</ol>
+      <p class="note">${T.switchHero}</p>`;
   }
 
   function pad(s: StateMessage) {
@@ -101,6 +109,7 @@ export function startController(rawCode: string): void {
         <span class="pad-instrument">${esc(hero.instrument)}</span>
         <span class="pad-word" id="pad-word" aria-live="polite">${T.padWait}</span>
         <span class="pad-hint">${T.padHint}</span>
+        <span class="pad-lane">${esc(fill(T.padLane, { lane: T.lanes[s.you]! }))}</span>
       </button>`);
     const button = document.getElementById('pad')!;
     // pointerdown, not click: a click waits for the finger to lift.
