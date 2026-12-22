@@ -214,12 +214,16 @@ function roomPanel(): string {
   if (roomState !== 'open' || !room) return '';
   const url = joinUrl(room.code);
   const connected = phones.filter(Boolean).length;
+  const names = HEROES.filter((_, seat) => phones[seat]).map((hero) => hero.name);
+  const steps = T.roomSteps.map((step) => `<li>${esc(step)}</li>`).join('');
   return `<div class="room">
     <div class="room-qr">${qrSvg(url, fill(T.qrLabel, { code: room.code }))}</div>
     <div class="room-text">
       <p class="eyebrow">${fill(T.roomCode, { code: room.code })} · ${fill(T.roomCount, { n: connected })}</p>
       <h3>${T.roomTitle}</h3>
-      <p class="note">${T.roomLine}</p>
+      <ol class="room-steps">${steps}</ol>
+      <p class="room-who" role="status">${connected ? esc(fill(T.roomWho, { names: names.join(', ') })) : T.roomWaiting}</p>
+      <p class="note room-type">${T.roomType}</p>
       <p class="room-url">${esc(url.replace(/^https?:\/\//, ''))}</p>
       ${/^(localhost|127\.|\[::1\])/.test(location.hostname) ? `<p class="note">${T.roomLocalhost}</p>` : ''}
       <button type="button" class="btn btn-quiet" data-action="room-close">${T.closeRoom}</button>

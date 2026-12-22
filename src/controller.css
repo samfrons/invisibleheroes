@@ -201,3 +201,29 @@
     height: 32px;
   }
 }
+
+/* What happens next, under the seat list: three short numbered steps. */
+.phone-in {
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.phone-steps {
+  margin: 6px 0 4px;
+  padding-left: 1.4em;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.phone-steps li + li {
+  margin-top: 4px;
+}
+
+.pad-lane {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
